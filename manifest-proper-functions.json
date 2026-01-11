@@ -1,0 +1,100 @@
+{
+  "display_information": {
+    "name": "Competitive Intelligence Scanner",
+    "description": "Automated competitive intelligence research using Claude AI with web search capabilities",
+    "background_color": "#2c2d30"
+  },
+  "features": {
+    "bot_user": {
+      "display_name": "CompetitiveIntel",
+      "always_online": false
+    }
+  },
+  "functions": {
+    "competitive_intel_scan": {
+      "title": "Competitive Intelligence Scan",
+      "description": "Perform automated competitive intelligence research using Claude AI with web search",
+      "input_parameters": {
+        "competitors": {
+          "type": "string", 
+          "title": "Competitors",
+          "description": "Comma-separated list of competitors to research",
+          "is_required": true
+        },
+        "industries": {
+          "type": "string",
+          "title": "Industries/Sectors", 
+          "description": "Optional: Specific industries or sectors to focus on",
+          "is_required": false
+        },
+        "tracking_keywords": {
+          "type": "string",
+          "title": "Tracking Keywords",
+          "description": "Optional: Additional keywords to track", 
+          "is_required": false
+        }
+      },
+      "output_parameters": {
+        "urgent_items": {
+          "type": "string",
+          "title": "Action Required Items",
+          "description": "Critical competitive threats requiring immediate attention",
+          "is_required": true
+        },
+        "fyi_items": {
+          "type": "string", 
+          "title": "FYI Updates",
+          "description": "Notable updates worth knowing about",
+          "is_required": true
+        },
+        "opportunities": {
+          "type": "string",
+          "title": "Opportunities", 
+          "description": "Competitor weaknesses or market gaps to exploit",
+          "is_required": true
+        },
+        "full_report": {
+          "type": "string",
+          "title": "Full Research Report",
+          "description": "Complete competitive intelligence report",
+          "is_required": true
+        },
+        "has_urgent": {
+          "type": "string",
+          "title": "Has Urgent Items",
+          "description": "Whether urgent items were found", 
+          "is_required": true
+        },
+        "scan_timestamp": {
+          "type": "string",
+          "title": "Scan Timestamp",
+          "description": "When this scan was performed",
+          "is_required": true
+        }
+      }
+    }
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "chat:write",
+        "chat:write.public",
+        "channels:read"
+      ]
+    }
+  },
+  "settings": {
+    "event_subscriptions": {
+      "bot_events": [
+        "function_executed"
+      ]
+    },
+    "interactivity": {
+      "is_enabled": true
+    },
+    "org_deploy_enabled": true,
+    "socket_mode_enabled": true,
+    "function_runtime": "remote",
+    "token_rotation_enabled": false
+  }
+}
