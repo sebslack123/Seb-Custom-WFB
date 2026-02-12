@@ -1,20 +1,24 @@
 {
-  "name": "competitive-intelligence-slack-app",
+  "name": "custom-slack-apps",
   "version": "1.0.0",
-  "description": "A Slack app that provides competitive intelligence research using Claude AI with web search capabilities",
+  "description": "Custom Slack apps including competitive intelligence and Stockholm weather notifications",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
+    "start:intel": "node app-proper-functions.js",
+    "start:weather": "node weather-app.js",
     "dev": "nodemon app.js",
+    "dev:weather": "nodemon weather-app.js",
     "test": "node test.js"
   },
   "keywords": [
     "slack",
     "competitive-intelligence",
+    "weather",
+    "stockholm",
     "claude",
     "ai",
-    "workflow",
-    "research"
+    "workflow"
   ],
   "author": "Your Name",
   "license": "MIT",
@@ -23,7 +27,8 @@
     "@slack/bolt": "^3.17.1",
     "@slack/socket-mode": "^2.0.5",
     "dotenv": "^16.3.1",
-    "express": "^4.18.2"
+    "express": "^4.18.2",
+    "node-cron": "^3.0.3"
   },
   "devDependencies": {
     "nodemon": "^3.0.2"
