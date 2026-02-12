@@ -1,0 +1,122 @@
+{
+  "display_information": {
+    "name": "Stockholm Weather Bot",
+    "description": "Daily weather notifications for Stockholm, Sweden. Get morning forecasts and on-demand weather updates.",
+    "background_color": "#4A90D9"
+  },
+  "features": {
+    "bot_user": {
+      "display_name": "StockholmWeather",
+      "always_online": false
+    },
+    "slash_commands": [
+      {
+        "command": "/stockholm-weather",
+        "description": "Get the current weather in Stockholm",
+        "usage_hint": "",
+        "should_escape": false
+      }
+    ]
+  },
+  "functions": {
+    "stockholm_weather": {
+      "title": "Get Stockholm Weather",
+      "description": "Fetch current weather conditions and forecast for Stockholm, Sweden",
+      "input_parameters": {},
+      "output_parameters": {
+        "weather_summary": {
+          "type": "string",
+          "title": "Weather Summary",
+          "description": "Current weather conditions summary with emoji",
+          "is_required": true
+        },
+        "temperature": {
+          "type": "string",
+          "title": "Temperature",
+          "description": "Current temperature in Celsius",
+          "is_required": true
+        },
+        "feels_like": {
+          "type": "string",
+          "title": "Feels Like",
+          "description": "Feels like temperature",
+          "is_required": true
+        },
+        "high_low": {
+          "type": "string",
+          "title": "High/Low",
+          "description": "Today's high and low temperatures",
+          "is_required": true
+        },
+        "humidity": {
+          "type": "string",
+          "title": "Humidity",
+          "description": "Current humidity percentage",
+          "is_required": true
+        },
+        "wind": {
+          "type": "string",
+          "title": "Wind",
+          "description": "Wind speed and direction",
+          "is_required": true
+        },
+        "sunrise": {
+          "type": "string",
+          "title": "Sunrise",
+          "description": "Sunrise time in Stockholm",
+          "is_required": true
+        },
+        "sunset": {
+          "type": "string",
+          "title": "Sunset",
+          "description": "Sunset time in Stockholm",
+          "is_required": true
+        },
+        "forecast": {
+          "type": "string",
+          "title": "Today's Forecast",
+          "description": "Hourly forecast for the day",
+          "is_required": true
+        },
+        "full_report": {
+          "type": "string",
+          "title": "Full Weather Report",
+          "description": "Complete formatted weather report",
+          "is_required": true
+        },
+        "timestamp": {
+          "type": "string",
+          "title": "Timestamp",
+          "description": "When this weather data was fetched",
+          "is_required": true
+        }
+      }
+    }
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "chat:write",
+        "chat:write.public",
+        "channels:read",
+        "commands"
+      ]
+    }
+  },
+  "settings": {
+    "event_subscriptions": {
+      "bot_events": [
+        "message.channels",
+        "message.im",
+        "function_executed"
+      ]
+    },
+    "interactivity": {
+      "is_enabled": true
+    },
+    "org_deploy_enabled": true,
+    "socket_mode_enabled": true,
+    "function_runtime": "remote",
+    "token_rotation_enabled": false
+  }
+}
