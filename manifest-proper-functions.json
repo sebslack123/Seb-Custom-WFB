@@ -74,12 +74,21 @@
       }
     }
   },
+  "slash_commands": [
+    {
+      "command": "/hello",
+      "url": "https://your-domain.com/slack/events",
+      "description": "Say hello and get a personalized greeting",
+      "should_escape": false
+    }
+  ],
   "oauth_config": {
     "scopes": {
       "bot": [
         "chat:write",
         "chat:write.public",
-        "channels:read"
+        "channels:read",
+        "users:read"
       ]
     }
   },

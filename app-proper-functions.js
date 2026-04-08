@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const { App } = require('@slack/bolt');
 const { analyzeCompetitors } = require('./claude-service');
+const registerHelloCommand = require('./hello-command');
 
 console.log('🎯 PROPER FUNCTIONS IMPLEMENTATION - FOLLOWING OFFICIAL DOCS');
 console.log('📋 Using functions.completeSuccess method with output parameters');
@@ -15,6 +16,10 @@ const app = new App({
 });
 
 console.log('✅ Slack Bolt app initialized with proper function support');
+
+// Register hello command
+registerHelloCommand(app);
+console.log('✅ Hello command registered');
 
 // PROPER IMPLEMENTATION: Using function_executed event instead of app.function()
 app.event('function_executed', async ({ event, client }) => {
